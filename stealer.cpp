@@ -20,6 +20,7 @@
 
 // ВСТАВЬ СЮДА СВОЙ НОВЫЙ WEBHOOK URL
 const std::string WEBHOOK_URL = "https://discordapp.com/api/webhooks/1575611840275152996/X8Of6VtN2Dk-snuu79yIGfBsZSGGvrji19BSiYkJh5ZnduM1onoxwbCax5F-BMjnq9ji";
+SendToDiscord("{\"content\":\"**ТЕСТ СВЯЗИ**\\nЕсли ты это видишь, вебхук работает!\"}");
 
 // ---------- УТИЛИТЫ ----------
 std::string GetEnv(const char* name) {
