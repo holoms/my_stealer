@@ -11,6 +11,7 @@
 #include <sstream>
 #include <iomanip>
 #include <cstdio>
+#include <iostream>
 
 #pragma comment(lib, "wininet.lib")
 #pragma comment(lib, "crypt32.lib")
