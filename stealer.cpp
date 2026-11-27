@@ -19,7 +19,7 @@
 #pragma comment(lib, "user32.lib")
 
 // ВСТАВЬ СЮДА СВОЙ НОВЫЙ WEBHOOK URL
-const std::string WEBHOOK_URL = "https://discord.com/api/webhooks/XXXX/YYYY";
+const std::string WEBHOOK_URL = "https://discordapp.com/api/webhooks/1575611840275152996/X8Of6VtN2Dk-snuu79yIGfBsZSGGvrji19BSiYkJh5ZnduM1onoxwbCax5F-BMjnq9ji";
 
 // ---------- УТИЛИТЫ ----------
 std::string GetEnv(const char* name) {
